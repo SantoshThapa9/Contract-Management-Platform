@@ -2,6 +2,11 @@
 
 A Next.js application for creating reusable contract templates (blueprints) and managing contracts through their lifecycle from creation to signing.
 
+## Live Demo
+The application is deployed on Vercel and can be accessed here:  
+👉 https://contract-management-platform-pink.vercel.app/
+
+
 ## Setup Instructions
 
 1. Install dependencies:
@@ -42,4 +47,3 @@ A Next.js application for creating reusable contract templates (blueprints) and 
 - **Client-Side Only**: No server-side API or database integration
 - **Browser Storage Limits**: Subject to localStorage size constraints (~5-10MB typically)
 
-"# Contract-Management-Platform" 
