@@ -1,0 +1,121 @@
+/* Blueprint Form - Only form-specific styles */
+.form {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.addFieldForm {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 6px;
+  flex-wrap: wrap;
+}
+
+.addFieldForm .select {
+  flex: 0 0 150px;
+}
+
+.addFieldForm .input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.fieldsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fieldItem {
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 6px;
+  border: 2px solid #e5e7eb;
+  cursor: move;
+  transition: all 0.2s;
+  margin-bottom: 0.5rem;
+  user-select: none;
+}
+
+.fieldItem:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+  transform: translateY(-1px);
+}
+
+.fieldItem.dragging {
+  opacity: 0.4;
+  border-color: #3b82f6;
+  background: #dbeafe;
+  transform: scale(0.98);
+}
+
+.fieldItem.dragOver {
+  border-color: #10b981;
+  background: #d1fae5;
+  border-width: 3px;
+  transform: scale(1.02);
+}
+
+.fieldItem:active {
+  cursor: grabbing;
+}
+
+.fieldDisplay {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dragHandle {
+  cursor: grab;
+  color: #6b7280;
+  font-size: 1.25rem;
+  line-height: 1;
+  user-select: none;
+  padding: 0.25rem;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.fieldIndex {
+  padding: 0.25rem 0.5rem;
+  background: #e0e7ff;
+  color: #3730a3;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 2rem;
+  text-align: center;
+}
+
+.fieldType {
+  padding: 0.25rem 0.75rem;
+  background: #e0e7ff;
+  color: #3730a3;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.fieldLabel {
+  flex: 1;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.fieldEdit {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  align-items: center;
+}

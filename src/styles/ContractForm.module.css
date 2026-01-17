@@ -1,0 +1,101 @@
+/* Contract Form - Only form-specific styles */
+.form {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.nameSection {
+  margin-bottom: 0.75rem;
+}
+
+.nameLabel {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.nameInput {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.nameInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.nameInput:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.blueprintName {
+  color: #6b7280;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.fieldsContainer {
+  position: relative;
+  min-height: 400px;
+  padding: 2rem;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.fieldWrapper {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.signatureField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.signatureInput {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--background);
+  color: var(--foreground);
+  resize: vertical;
+}
+
+.signatureInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.signatureInput:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.signatureHint {
+  color: #6b7280;
+  font-size: 0.875rem;
+}

@@ -1,0 +1,14 @@
+/* Contract Table - Only table-specific styles */
+.container {
+  width: 100%;
+}
+
+.contractName {
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.statusButton {
+  font-size: 0.75rem;
+  padding: 0.375rem 0.75rem;
+}

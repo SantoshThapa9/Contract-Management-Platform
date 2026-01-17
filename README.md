@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Contract Management Platform
 
-## Getting Started
+A Next.js application for creating reusable contract templates (blueprints) and managing contracts through their lifecycle from creation to signing.
 
-First, run the development server:
+## Setup Instructions
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Build for production:
+   ```bash
+   npm run build
+   npm start
+   ```
 
-## Learn More
+## Architecture and Design Decisions
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js 16** with App Router for server-side rendering and routing
+- **Zustand** for client-side state management with localStorage persistence (no backend required)
+- **TypeScript** for type safety across the application
+- **CSS Modules** for component-scoped styling
+- **State Management**: Two separate stores (`blueprint.store.ts` and `contract.store.ts`) for separation of concerns
+- **Lifecycle Management**: Centralized contract status transitions with validation rules in `utils/lifecycle.ts`
+- **Field Types**: Support for text, date, signature, and checkbox fields in blueprints
+- **Status Workflow**: Contracts follow a linear progression (created → approved → sent → signed → locked) with revocation capability at any point
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Assumptions and Limitations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **No Backend**: All data is stored in browser localStorage via Zustand's persist middleware
+- **Single User**: No authentication or multi-user support
+- **No Data Persistence Across Devices**: Data is browser-specific and not synced
+- **No File Storage**: Signature fields are stored as data, but no actual document generation or PDF export
+- **Client-Side Only**: No server-side API or database integration
+- **Browser Storage Limits**: Subject to localStorage size constraints (~5-10MB typically)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+"# Contract-Management-Platform" 
