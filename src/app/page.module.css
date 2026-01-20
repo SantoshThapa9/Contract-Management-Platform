@@ -151,24 +151,3 @@ a{
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .main {
-    background: #1a1a1a;
-  }
-
-  .title {
-    background: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .featureCard {
-    background: #2a2a2a;
-    border-color: #3a3a3a;
-  }
-
-  .featureCard:hover {
-    border-color: #a78bfa;
-  }
-}
