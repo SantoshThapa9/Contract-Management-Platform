@@ -14,17 +14,17 @@ export default function ContractTable() {
   const [filterStatus, setFilterStatus] = useState<ContractStatus | 'all'>('all');
   const [groupBy, setGroupBy] = useState<'none' | 'status'>('none');
 
-  const filteredContracts = filterStatus === 'all' 
-    ? contracts 
+  const filteredContracts = filterStatus === 'all'
+    ? contracts
     : contracts.filter((c) => c.status === filterStatus);
 
   const groupedContracts = groupBy === 'status'
     ? filteredContracts.reduce((acc, contract) => {
-        const status = contract.status;
-        if (!acc[status]) acc[status] = [];
-        acc[status].push(contract);
-        return acc;
-      }, {} as Record<ContractStatus, typeof contracts>)
+      const status = contract.status;
+      if (!acc[status]) acc[status] = [];
+      acc[status].push(contract);
+      return acc;
+    }, {} as Record<ContractStatus, typeof contracts>)
     : { all: filteredContracts };
 
   const formatDate = (dateString: string) => {
@@ -106,60 +106,62 @@ export default function ContractTable() {
                 {STATUS_LABELS[groupKey as ContractStatus]} ({groupContracts.length})
               </h3>
             )}
-            <table className={shared.table}>
-              <thead>
-                <tr>
-                  <th>Contract Name</th>
-                  <th>Blueprint Name</th>
-                  <th>Status</th>
-                  <th>Created Date</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {groupContracts.map((contract) => (
-                  <tr key={contract.id}>
-                    <td className={styles.contractName}>{contract.name}</td>
-                    <td>{contract.blueprintName}</td>
-                    <td>
-                      <span
-                        className={shared.statusBadge}
-                        style={{ backgroundColor: STATUS_COLORS[contract.status] }}
-                      >
-                        {STATUS_LABELS[contract.status]}
-                      </span>
-                    </td>
-                    <td>{formatDate(contract.createdAt)}</td>
-                    <td>
-                      <div className={shared.actionButtons}>
-                        <button
-                          onClick={() => handleView(contract.id)}
-                          className={`${shared.button} ${shared.buttonPrimary} ${shared.buttonSmall}`}
-                        >
-                          View
-                        </button>
-                        {getAvailableActions(contract.status).map((action) => (
-                          <button
-                            key={action}
-                            onClick={() => handleStatusChange(contract.id, action)}
-                            className={`${shared.button} ${shared.buttonTiny} ${action === 'revoked' ? shared.buttonDanger : shared.buttonSuccess}`}
-                            title={action === 'revoked' ? 'Revoke Contract' : `Move to ${STATUS_LABELS[action]}`}
-                          >
-                            {action === 'revoked' ? 'Revoke' : STATUS_LABELS[action]}
-                          </button>
-                        ))}
-                        <button
-                          onClick={() => handleDelete(contract.id, contract.name)}
-                          className={`${shared.button} ${shared.buttonDanger} ${shared.buttonSmall}`}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
+            <div className={shared.tableWrapper}>
+              <table className={shared.table}>
+                <thead>
+                  <tr>
+                    <th>Contract Name</th>
+                    <th>Blueprint Name</th>
+                    <th>Status</th>
+                    <th>Created Date</th>
+                    <th>Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {groupContracts.map((contract) => (
+                    <tr key={contract.id}>
+                      <td className={styles.contractName}>{contract.name}</td>
+                      <td>{contract.blueprintName}</td>
+                      <td>
+                        <span
+                          className={shared.statusBadge}
+                          style={{ backgroundColor: STATUS_COLORS[contract.status] }}
+                        >
+                          {STATUS_LABELS[contract.status]}
+                        </span>
+                      </td>
+                      <td>{formatDate(contract.createdAt)}</td>
+                      <td>
+                        <div className={shared.actionButtons}>
+                          <button
+                            onClick={() => handleView(contract.id)}
+                            className={`${shared.button} ${shared.buttonPrimary} ${shared.buttonSmall}`}
+                          >
+                            View
+                          </button>
+                          {getAvailableActions(contract.status).map((action) => (
+                            <button
+                              key={action}
+                              onClick={() => handleStatusChange(contract.id, action)}
+                              className={`${shared.button} ${shared.buttonTiny} ${action === 'revoked' ? shared.buttonDanger : shared.buttonSuccess}`}
+                              title={action === 'revoked' ? 'Revoke Contract' : `Move to ${STATUS_LABELS[action]}`}
+                            >
+                              {action === 'revoked' ? 'Revoke' : STATUS_LABELS[action]}
+                            </button>
+                          ))}
+                          <button
+                            onClick={() => handleDelete(contract.id, contract.name)}
+                            className={`${shared.button} ${shared.buttonDanger} ${shared.buttonSmall}`}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div >
           </div>
         ))
       )}
